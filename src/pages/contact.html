@@ -1,0 +1,24 @@
+<!--meta {
+"path": "/sampark/",
+"title": "संपर्क | नई योजना यूपी",
+"description": "नई योजना यूपी को कोई गलती बताने या सुझाव देने के लिए संपर्क फॉर्म।",
+"ogtype": "website",
+"crumbs": [["/sampark/", "संपर्क"]]
+} -->
+<article class="container article">
+  <header class="article__head">
+    <h1>संपर्क करें</h1>
+    <p class="lead">कोई जानकारी गलत लगे या कोई सवाल हो, तो यहां लिखें।</p>
+  </header>
+  <div class="prose">
+    <div class="callout"><p>यहां योजना का आवेदन नहीं होता। इस फॉर्म में आधार नंबर, OTP या बैंक की जानकारी बिल्कुल न लिखें।</p></div>
+    <form name="sampark" method="POST" action="/dhanyavad/" data-netlify="true" netlify-honeypot="website">
+      <input type="hidden" name="form-name" value="sampark">
+      <p hidden><label>यह खाली छोड़ें <input name="website"></label></p>
+      <div class="field"><label for="naam">आपका नाम</label><input id="naam" name="naam" autocomplete="name" required maxlength="80"></div>
+      <div class="field"><label for="email">ईमेल (जवाब चाहिए तो)</label><input id="email" name="email" type="email" autocomplete="email" maxlength="120"></div>
+      <div class="field"><label for="sandesh">आपका संदेश</label><textarea id="sandesh" name="sandesh" rows="6" required maxlength="2000"></textarea></div>
+      <div class="actions" style="margin-top: var(--space-lg)"><button class="btn" type="submit">भेजें</button></div>
+    </form>
+  </div>
+</article>

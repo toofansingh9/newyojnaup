@@ -1,0 +1,4 @@
+# public/ is built locally with `python3 build.py` and committed; Netlify only serves it.
+[build]
+  publish = "public"
+  command = ""
