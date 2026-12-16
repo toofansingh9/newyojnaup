@@ -6,6 +6,9 @@ import shutil
 from html import escape
 from pathlib import Path
 
+# shortcut: 75 UP districts kept in src/jile.txt (long Devanagari lines trip Python 3.9's tokenizer)
+JILA_OPTIONS = "".join(f"<option>{d}</option>" for d in (Path(__file__).parent / "src/jile.txt").read_text(encoding="utf-8").split("\n") if d)
+
 ROOT = Path(__file__).parent
 SRC = ROOT / "src"
 OUT = ROOT / "public"
@@ -69,13 +72,14 @@ def render(meta, body):
     ld_tags = "".join(
         f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in lds
     )
-    scripts = "".join(f'<script src="{s}" defer></script>' for s in meta.get("scripts", []))
+    scripts = "".join(f'<script src="{s}" defer></script>' for s in ["/assets/jila.js", *meta.get("scripts", [])])
     robots = '<meta name="robots" content="noindex">' if meta.get("noindex") else ""
     return f"""<!DOCTYPE html>
 <html lang="hi">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="5qpTU-BKGfuJuJKv2jGpTIQJOLEifkdJoL17xR7UboU">
 <title>{escape(meta["title"])}</title>
 <meta name="description" content="{escape(meta["description"])}">
 <link rel="canonical" href="{url}">
@@ -98,7 +102,7 @@ def render(meta, body):
 <header class="mast">
 <div class="container mast__row"><a class="wordmark" href="/">{NAME}</a>{nav_html(meta["path"])}</div>
 </header>
-<div class="notice"><div class="container"><p>यह एक निजी जानकारी वेबसाइट है, सरकारी नहीं। आवेदन सिर्फ़ सरकारी पोर्टल पर करें।</p></div></div>
+<div class="notice"><div class="container notice__row"><p>फॉर्म सिर्फ़ सरकारी पोर्टल पर भरें: <a href="https://cmkamal.up.gov.in/" rel="noopener">cmkamal.up.gov.in</a></p><label class="notice__jila">अपना ज़िला <select data-jila><option value="">चुनें</option>{JILA_OPTIONS}</select></label><p class="notice__msg" data-jila-msg aria-live="polite"></p></div></div>
 {crumb_html}
 <main id="main">
 {body}
