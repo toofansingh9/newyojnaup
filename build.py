@@ -82,6 +82,7 @@ def render(meta, body):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google-site-verification" content="5qpTU-BKGfuJuJKv2jGpTIQJOLEifkdJoL17xR7UboU">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2888015875945731" crossorigin="anonymous"></script>
 <title>{escape(meta["title"])}</title>
 <meta name="description" content="{escape(meta["description"])}">
 <link rel="canonical" href="{url}">
