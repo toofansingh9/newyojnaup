@@ -151,6 +151,19 @@ a:hover { text-decoration-color: var(--color-accent); }
 .colophon__base { margin-top: var(--space-xl); padding-top: var(--space-md); border-top: var(--rule-hair) solid var(--color-rule); }
 @media (max-width: 60rem) { .colophon__grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); } }
 
+/* the first instalment's route, stops on a hairline across the brown band */
+.route { list-style: none; margin: var(--space-xl) 0 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-lg); border-top: var(--rule-hair) solid var(--color-gold); }
+.route li { position: relative; padding-top: var(--space-lg); display: grid; gap: var(--space-2xs); align-content: start; }
+.route__n { position: absolute; top: -0.9rem; left: 0; display: grid; place-items: center; width: 1.8rem; height: 1.8rem; border-radius: var(--radius-pill); background: var(--color-ink); border: var(--rule-hair) solid var(--color-gold); color: var(--color-gold-2); font: 600 var(--text-sm)/1 var(--font-outlier); }
+.route li:last-child .route__n { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); }
+.route strong { font-family: var(--font-display); font-weight: 400; font-size: var(--text-lg); line-height: 1.35; color: var(--color-paper); }
+.route li > span:not(.route__n) { font-size: var(--text-sm); line-height: 1.5; color: var(--color-paper-3); }
+@media (max-width: 60rem) { .route { grid-template-columns: minmax(0, 1fr); border-top: 0; border-left: var(--rule-hair) solid var(--color-gold); gap: var(--space-lg); padding-left: var(--space-lg); } .route li { padding-top: 0; } .route__n { top: 0; left: calc(-1 * var(--space-lg) - 0.9rem); } }
+.well__title, .prose .well__title { font-size: var(--text-title); margin: 0 0 var(--space-sm); padding-top: 0; border-top: 0; }
+.ledger--tight div { grid-template-columns: minmax(0, 8rem) minmax(0, 1fr); padding-block: var(--space-sm); }
+.ledger--tight div:last-child { border-bottom: 0; }
+@media (max-width: 40rem) { .ledger--tight div { grid-template-columns: minmax(0, 1fr); } }
+.article--cont { padding-top: var(--space-xl); }
 .crumb { padding-top: var(--space-lg); font-size: var(--text-sm); color: var(--color-muted); }
 .crumb ol { display: flex; flex-wrap: wrap; gap: var(--space-xs); list-style: none; margin: 0; padding: 0; }
 .crumb li + li::before { content: "/"; margin-right: var(--space-xs); color: var(--color-rule); }
