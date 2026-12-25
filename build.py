@@ -27,9 +27,10 @@ def jila_block(name, slug):
     if blk:
         rows += f"<dt>ब्लॉक</dt><dd>{escape(', '.join(blk))}</dd>"
     rows += f'<dt>सरकारी साइट</dt><dd><a href="https://{slug}.nic.in/" rel="noopener">{slug}.nic.in</a></dd>'
+    note = f"<p>{escape(JNOTES[slug].strip())}</p>" if slug in JNOTES else ""
     return (f'<details class="jila" id="{slug}"><summary><span class="jila__name">{name}</span>'
             f'<span class="jila__count">{count}</span></summary>'
-            f'<div class="jila__body"><p>{escape(JNOTES[slug].strip())}</p><dl>{rows}</dl></div></details>')
+            f'<div class="jila__body">{note}<dl>{rows}</dl></div></details>')
 
 
 JILA_LIST = "".join(jila_block(n, s) for n, s in JILE)
