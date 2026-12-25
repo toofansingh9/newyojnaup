@@ -171,10 +171,19 @@ a:hover { text-decoration-color: var(--color-accent); }
 .ledger--tight div:last-child { border-bottom: 0; }
 @media (max-width: 40rem) { .ledger--tight div { grid-template-columns: minmax(0, 1fr); } }
 .article--cont { padding-top: var(--space-xl); }
-.jile { list-style: none; margin: var(--space-lg) 0 var(--space-2xl); padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: 0 var(--space-xl); }
-.jile li { display: flex; justify-content: space-between; gap: var(--space-sm); padding-block: var(--space-xs); border-bottom: var(--rule-hair) solid var(--color-rule); font-size: var(--text-sm); }
-.jile span { color: var(--color-ink); }
-.jile a { color: var(--color-accent); min-width: 0; overflow-wrap: anywhere; }
+.jile-list { margin: var(--space-lg) 0 var(--space-2xl); border-top: var(--rule-hair) solid var(--color-rule); }
+.jila { border-bottom: var(--rule-hair) solid var(--color-rule); scroll-margin-top: var(--space-3xl); }
+.jila summary { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-md); min-height: 48px; padding-block: var(--space-sm); cursor: pointer; list-style: none; }
+.jila summary::-webkit-details-marker { display: none; }
+.jila summary:hover .jila__name { color: var(--color-accent); }
+.jila summary:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.jila__name { font-family: var(--font-display); font-size: var(--text-lg); color: var(--color-ink); }
+.jila__count { font-size: var(--text-sm); color: var(--color-muted); text-align: right; }
+.jila__body { max-width: 46ch; padding-bottom: var(--space-lg); }
+.jila__body dl { margin: var(--space-md) 0 0; }
+.jila__body dt { font-weight: 600; color: var(--color-ink); }
+.jila__body dd { margin: 0 0 var(--space-sm); overflow-wrap: anywhere; }
+.jila__body a { color: var(--color-accent); }
 .crumb { padding-top: var(--space-lg); font-size: var(--text-sm); color: var(--color-muted); }
 .crumb ol { display: flex; flex-wrap: wrap; gap: var(--space-xs); list-style: none; margin: 0; padding: 0; }
 .crumb li + li::before { content: "/"; margin-right: var(--space-xs); color: var(--color-rule); }

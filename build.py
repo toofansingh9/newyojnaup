@@ -9,7 +9,30 @@ from pathlib import Path
 # shortcut: 75 UP districts kept in src/jile.txt (long Devanagari lines trip Python 3.9's tokenizer)
 JILE = [tuple(l.split("|")) for l in (Path(__file__).parent / "src/jile.txt").read_text(encoding="utf-8").splitlines() if l]
 JILA_OPTIONS = "".join(f'<option data-site="{s}">{n}</option>' for n, s in JILE)
-JILA_LIST = "".join(f'<li><span>{n}</span><a href="https://{s}.nic.in/" rel="noopener">{s}.nic.in</a></li>' for n, s in JILE)
+# district facts: src/jile-data.json (slug -> official tehsil/block lists), src/jile-notes.txt (slug | hand-written note)
+_SRC = Path(__file__).parent / "src"
+JDATA = json.loads((_SRC / "jile-data.json").read_text(encoding="utf-8"))
+JNOTES = dict(l.split(" | ", 1) for l in (_SRC / "jile-notes.txt").read_text(encoding="utf-8").splitlines() if " | " in l)
+
+
+def _names(field):
+    return [x.strip() for x in field.split(",") if x.strip()]
+
+
+def jila_block(name, slug):
+    d = JDATA[slug]
+    teh, blk = _names(d[1]), _names(d[4])
+    count = f"{len(teh)} तहसील" + (f", {len(blk)} ब्लॉक" if blk else "")
+    rows = f"<dt>तहसीलें</dt><dd>{escape(', '.join(teh))}</dd>"
+    if blk:
+        rows += f"<dt>ब्लॉक</dt><dd>{escape(', '.join(blk))}</dd>"
+    rows += f'<dt>सरकारी साइट</dt><dd><a href="https://{slug}.nic.in/" rel="noopener">{slug}.nic.in</a></dd>'
+    return (f'<details class="jila" id="{slug}"><summary><span class="jila__name">{name}</span>'
+            f'<span class="jila__count">{count}</span></summary>'
+            f'<div class="jila__body"><p>{escape(JNOTES[slug].strip())}</p><dl>{rows}</dl></div></details>')
+
+
+JILA_LIST = "".join(jila_block(n, s) for n, s in JILE)
 
 ROOT = Path(__file__).parent
 SRC = ROOT / "src"

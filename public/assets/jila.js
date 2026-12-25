@@ -18,10 +18,17 @@
       msg.append(" ज़िले की सरकारी वेबसाइट: ", a, "। ");
     }
     var more = document.createElement("a");
-    more.href = "/cm-kamal-yojana/zila-war-jankari/";
+    more.href = "/cm-kamal-yojana/zila-war-jankari/" + (site ? "#" + site : "");
     more.textContent = "ज़िले में कहां पूछें";
     msg.append(more);
   }
+  // on the district page, open the block the link points at
+  function openHash() {
+    var d = location.hash && document.getElementById(location.hash.slice(1));
+    if (d && d.tagName === "DETAILS") d.open = true;
+  }
+  openHash();
+  window.addEventListener("hashchange", openHash);
   var saved = "";
   try { saved = localStorage.getItem(KEY) || ""; } catch (e) { /* storage blocked: picker still works for this page */ }
   if (saved) { sel.value = saved; show(sel.value); }
