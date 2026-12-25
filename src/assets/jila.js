@@ -9,7 +9,7 @@
     if (!j) return;
     var opt = sel.options[sel.selectedIndex];
     var site = opt && opt.getAttribute("data-site");
-    msg.append(j + " ज़िले की महिलाएं भी फॉर्म इसी सरकारी पोर्टल पर भरें। मदद के लिए ब्लॉक दफ़्तर या CSC जाएं, किसी को फीस न दें।");
+    msg.append(j + " ज़िले की महिलाएं कमल योजना का फॉर्म सिर्फ़ cmkamal.up.gov.in पर भरें। मदद के लिए ब्लॉक दफ़्तर या CSC जाएं। योजना की कोई फीस नहीं है।");
     if (site) {
       var a = document.createElement("a");
       a.href = "https://" + site + ".nic.in/";
